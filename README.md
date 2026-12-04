@@ -4,12 +4,13 @@
 
 Playwright for Python with pytest: page objects, auto-waiting assertions, data-driven tests, environment-based configuration, HTML report, traces and screenshots on failure, and CI with a lint gate.
 
-## What it covers (22 tests)
+## What it covers (44 tests)
 | Area | Cases |
 |---|---|
-| Login | valid login (positive); wrong password, unknown user, empty fields, SQL-like input, secure page without login (negative), data from `tests/data/login_cases.json`; logout |
-| UI behaviour | checkboxes, dropdown options, delayed element (dynamic loading), JS alert / confirm accept and dismiss / prompt text, add and remove elements, hover caption, key presses |
-| HTTP | basic auth with credentials, 401 without them |
+| Login | valid login (positive); wrong password, unknown user, empty fields, SQL-like input, secure page without login, missing username or password (negative), data from `tests/data/login_cases.json`; logout |
+| UI behaviour | checkboxes, dropdown options, delayed element (dynamic loading), JS alert / confirm accept and dismiss / prompt text, add and remove elements, hover caption, key presses, dynamic controls (remove and add a checkbox) |
+| Pages | data table headers and rows, new window, nested frames, iframe editor content, file upload, file download, drag and drop between columns, right-click context menu, notification message, number input (typing and arrow keys), forgot-password confirmation, status code pages (200 / 301 / 404 / 500), A/B test variant, floating menu after scrolling |
+| HTTP | basic auth with credentials, 401 without them, unknown page returns 404 |
 
 Markers: `smoke`, `positive`, `negative`.
 
