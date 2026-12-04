@@ -1,0 +1,6 @@
+[
+  {"id": "wrong-password", "username": "tomsmith", "password": "wrong", "message": "Your password is invalid!"},
+  {"id": "unknown-user", "username": "nobody", "password": "x", "message": "Your username is invalid!"},
+  {"id": "empty-both", "username": "", "password": "", "message": "Your username is invalid!"},
+  {"id": "sql-like-input", "username": "' OR '1'='1", "password": "' OR '1'='1", "message": "Your username is invalid!"}
+]
