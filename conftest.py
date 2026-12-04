@@ -1,10 +1,15 @@
-import os
+from __future__ import annotations
 
 import pytest
 
-BASE_URL = os.getenv("BASE_URL", "https://the-internet.herokuapp.com")
+from config import Settings, load_settings
 
 
 @pytest.fixture(scope="session")
-def base_url():
-    return BASE_URL
+def settings() -> Settings:
+    return load_settings()
+
+
+@pytest.fixture(scope="session")
+def base_url(settings: Settings) -> str:
+    return settings.base_url
