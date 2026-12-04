@@ -1,33 +1,48 @@
-# Playwright UI test suite (Python + pytest)
+# Playwright UI test framework (Python + pytest)
 
-> **Note:** this is a sample project I wrote to demonstrate test framework structure and practice. It runs against a public demo target only. It is not employer work, not a production deliverable, and contains no proprietary code or data.
+> **Note:** this is a sample project I wrote to demonstrate test framework structure and practice. It runs against a public demo target only ([the-internet.herokuapp.com](https://the-internet.herokuapp.com)). It is not employer work, not a production deliverable, and contains no proprietary code or data.
 
-A small Playwright suite against the public practice site [the-internet.herokuapp.com](https://the-internet.herokuapp.com). It shows page objects, role and label based locators, auto-waiting assertions and trace capture in CI.
+Playwright for Python with pytest: page objects, auto-waiting assertions, data-driven tests, environment-based configuration, HTML report, traces and screenshots on failure, and CI with a lint gate.
 
-## What it covers
-- Login: valid, wrong password, wrong username (parametrised), logout
-- UI behaviour: checkboxes, dropdown, delayed element (dynamic loading), JavaScript alert, add and remove elements
+## What it covers (22 tests)
+| Area | Cases |
+|---|---|
+| Login | valid login (positive); wrong password, unknown user, empty fields, SQL-like input, secure page without login (negative), data from `tests/data/login_cases.json`; logout |
+| UI behaviour | checkboxes, dropdown options, delayed element (dynamic loading), JS alert / confirm accept and dismiss / prompt text, add and remove elements, hover caption, key presses |
+| HTTP | basic auth with credentials, 401 without them |
+
+Markers: `smoke`, `positive`, `negative`.
 
 ## Structure
 ```
-pages/        page objects (LoginPage)
-tests/        test modules
-conftest.py   shared fixtures (base URL)
-.github/      CI workflow with trace upload on failure
+config.py          typed settings from environment variables (.env supported)
+.env.example       copy to .env; public demo credentials, none are hardcoded in tests
+conftest.py        settings and base_url fixtures
+pages/             page objects (LoginPage)
+tests/             test modules, tests/data/ holds test data
+pyproject.toml     ruff settings
+requirements*.txt  pinned runtime and dev dependencies
+Makefile           install, test, smoke, lint, format
+.github/workflows  CI: lint job, then test job, artifacts uploaded
 ```
 
 ## Run it
+Needs Python 3.10+.
 ```bash
 python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
+make install
 playwright install chromium
-pytest                          # headless
-pytest --headed                 # watch it run
-pytest --tracing on             # write traces to test-results/
+cp .env.example .env
+make test         # everything
+make smoke        # smoke subset
+make lint
+pytest --headed   # watch the browser
 ```
 
+## Reporting and failure evidence
+`reports/report.html` is a self-contained pytest-html report. On a failed test Playwright keeps a screenshot and a trace (`reports/artifacts/`); open a trace with `playwright show-trace <trace.zip>`. CI uploads the whole `reports/` folder on every run.
+
 ## Design notes
-- Locators prefer roles and labels over CSS, so tests read like user actions.
-- Assertions use `expect(...)`, which retries until the condition holds. No fixed sleeps.
-- The credentials used are the public demo ones printed on the site's login page.
-- The target is a shared practice site and can be slow. The one delayed-element test has a longer timeout for that reason.
+- No sleeps. Playwright's auto-waiting and `expect(...)` assertions retry until the condition holds.
+- Locators use labels and roles first, which is how a user finds the element.
+- Each test gets a fresh browser context, so tests are independent.
